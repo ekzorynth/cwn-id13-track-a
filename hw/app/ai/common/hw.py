@@ -60,7 +60,14 @@ def set_phase(name: str) -> None:
     PHASE_FILE.parent.mkdir(parents=True, exist_ok=True)
     tmp = PHASE_FILE.with_name(PHASE_FILE.name + ".tmp")
     tmp.write_text(name + "\n", encoding="utf-8")
+    (WORK / "hold").unlink(missing_ok=True)
     os.replace(tmp, PHASE_FILE)
+
+
+def hold_capture() -> None:
+    """บอกตัวจับภาพให้หยุดก่อนจบช่วง · รอให้ heartbeat บันทึกภาพสุดท้ายในช่วงเดิมก่อนจึงเปลี่ยน PHASE (K15)"""
+    WORK.mkdir(parents=True, exist_ok=True)
+    (WORK / "hold").touch()
 
 
 def get_phase() -> str | None:

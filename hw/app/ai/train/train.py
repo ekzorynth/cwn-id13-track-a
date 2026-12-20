@@ -306,7 +306,8 @@ def main() -> None:
     try:
         run = fit(args, t_first, t_phase, wait_s)
         finish(args, run, meta)
-        time.sleep(max(0.0, run["last_log"] + wait_s - time.time()))
+        hw.hold_capture()
+        time.sleep(wait_s)
     except BaseException:
         hw.set_phase("setup")  # ไม่ให้ช่วง train เดินต่อโดยไม่มีการเทรน
         raise

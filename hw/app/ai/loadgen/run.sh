@@ -27,6 +27,7 @@ do_eval() {
     py eval/run_eval.py --set hidden --model $model
   done
   py eval/compare.py
+  touch "${HW_WORK:-$([ -n "$mode" ] && echo "$HW_FAKE_ROOT/work" || echo "$HOME/hw/work")}/hold"; sleep 8    # หยุดจับภาพ แล้วรอ heartbeat บันทึกภาพสุดท้ายในช่วง eval
   py loadgen/protocol.py phase serve
 }
 do_load() {

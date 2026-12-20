@@ -229,7 +229,7 @@ section > .live { margin: 0 0 12px; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 
 /* build-stamp */
-.build-stamp-wrap { border-top: 1px solid var(--line); background: var(--card); padding: 8px 16px; text-align: center; }
+.build-stamp-wrap { position: sticky; bottom: 0; z-index: 5; border-top: 1px solid var(--line); background: var(--card); padding: 8px 16px; text-align: center; }
 .build-stamp { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--muted); word-break: break-all; }
 
 /* มือถือ: ตารางกลายเป็นการ์ด */

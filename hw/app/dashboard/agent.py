@@ -80,7 +80,8 @@ def commit_sha():
 
 
 def state():
-    base = {"utc": hw.utc_ms(), "tag": hw.TAG, "nonce": hw.NONCE, "metric": METRIC, "sha": commit_sha()}
+    base = {"utc": hw.utc_ms(), "tag": hw.TAG, "nonce": hw.NONCE, "metric": METRIC, "sha": commit_sha(),
+            "hold": (hw.WORK / "hold").exists()}
     if FAKE:
         k = int(time.time() / 5) % 60
         up = {"8101": 75, "8201": 75}

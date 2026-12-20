@@ -38,7 +38,7 @@ if REHEARSAL and hw.RESULTS.resolve() == Path("~/hw/results").expanduser().resol
 
 # ---- protocol ตายตัวตามโจทย์ · การซ้อมย่อเวลาด้วย REHEARSAL_SCALE (1 = เวลาเต็ม) ----
 SCALE = float(os.environ.get("REHEARSAL_SCALE") or 0.04) if REHEARSAL else 1.0
-FAILOVER_SCALE = max(0.3, SCALE)  # fail_timeout ของ NGINX คือ 5 วินาทีจริง หลังหยุดจึงต้องเหลือ ≥ 10 วินาทีให้เห็น Connection refused
+FAILOVER_SCALE = max(0.3, SCALE)  # fail_timeout ของ NGINX คือ 2 วินาทีจริง หลังหยุดจึงต้องเหลือ ≥ 10 วินาทีให้เห็น Connection refused
 LEVELS = (1, 2, 4, 8, 16, 32, 48, 64, 96, 128, 192, 256)
 CONFIGS = ("c1", "c2", "c3")
 WARMUP_S, MEASURE_S = 10 * SCALE, 60 * SCALE
