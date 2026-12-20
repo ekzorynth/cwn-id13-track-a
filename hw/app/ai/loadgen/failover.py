@@ -26,7 +26,7 @@ def refused_delays(stop_utc: str, log_path: Path = P.SERVING / "nginx_error.log"
     stop, out = P.ms_of(stop_utc) / 1000, []
     with log_path.open(encoding="utf-8", errors="replace") as f:
         for line in f:
-            if "Connection refused" in line and re.search(r'upstream: "http://127\.0\.0\.1:82\d\d', line):
+            if "connect() failed (111" in line and re.search(r'upstream: "http://127\.0\.0\.1:82\d\d', line):
                 out.append(datetime.strptime(line[:19], "%Y/%m/%d %H:%M:%S").timestamp() - stop)
     return [d for d in out if d >= -1]
 

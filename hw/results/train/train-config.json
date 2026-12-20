@@ -1,0 +1,40 @@
+{
+  "tag": "hw-13a-4hkfa7",
+  "base_model": "yolo11s.pt",
+  "method": "finetune",
+  "seed": 2629788080,
+  "epochs": 106,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "image_size": 640,
+  "gpus": 1,
+  "conf_threshold": 0.34,
+  "selected_checkpoint": "weights/best.pt (epoch 31 · mAP50 สูงสุดบน validation)",
+  "epochs_requested": 120,
+  "stopped_by": "epochs_reduced_to_fit_time",
+  "optimizer_steps": 8798,
+  "optimizer": "AdamW",
+  "lr_final_factor": 0.01,
+  "classes": [
+    "car",
+    "bus",
+    "truck"
+  ],
+  "nms_iou": 0.5,
+  "max_det": 300,
+  "min_conf": 0.1,
+  "conf_selection": {
+    "rule": "status_agreement สูงสุดบน validation · ช่วง 0.10-0.90 ทีละ 0.01",
+    "n": 458,
+    "status_agreement": 69.0,
+    "wape_car": 29.9,
+    "wape_bus": 47.0,
+    "wape_truck": 22.1
+  },
+  "dataset_revision": "c8685b5cdb5d505fe9e79286a8c532729bcac470",
+  "fake_data": false,
+  "versions": {
+    "ultralytics": "8.4.250",
+    "torch": "2.8.0+cu128"
+  }
+}

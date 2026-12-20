@@ -1,0 +1,35 @@
+{
+ "classes": {
+  "0": "car",
+  "1": "bus",
+  "2": "truck"
+ },
+ "category_to_class": {
+  "1": "bus",
+  "2": "truck",
+  "3": "bus",
+  "4": "bus",
+  "5": "car",
+  "6": "truck",
+  "7": "bus",
+  "8": "truck",
+  "9": "truck",
+  "10": "truck",
+  "11": "truck",
+  "12": "truck"
+ },
+ "category_names": {
+  "1": "big bus",
+  "2": "big truck",
+  "3": "bus-l-",
+  "4": "bus-s-",
+  "5": "car",
+  "6": "mid truck",
+  "7": "small bus",
+  "8": "small truck",
+  "9": "truck-l-",
+  "10": "truck-m-",
+  "11": "truck-s-",
+  "12": "truck-xl-"
+ }
+}
