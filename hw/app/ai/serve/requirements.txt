@@ -1,0 +1,4 @@
+# ลงเพิ่มจาก ai/train/requirements.txt (ultralytics นำ opencv-python และ numpy มาให้แล้ว)
+# โหมดซ้อม FAKE=1 ไม่ใช้ torch: cluster.sh สร้าง venv จากไฟล์นี้ + opencv-python-headless ให้เอง
+fastapi>=0.115
+uvicorn[standard]>=0.30

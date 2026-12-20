@@ -1,0 +1,196 @@
+{
+  "goal": "สร้างระบบ RoadCount (แทร็ก A ป้ายเครื่อง hw-13a-4hkfa7): เว็บโหมดจำลองพอร์ต 3430 และสคริปต์เทรน เปิดบริการ วัดผลบน GPU",
+  "name": "roadcount",
+  "blocks": [
+    {
+      "id": "B01",
+      "title": "โครงโปรเจกต์ Docker และ Next.js",
+      "size": "S",
+      "depends_on": [],
+      "skill": "cyolo",
+      "difficulty": 2,
+      "output": "docker-compose.yml",
+      "done": "docker compose config ผ่านหลัง cp .env.example .env · web/package-lock.json ตรงกับ package.json · npm ci และ tsc ผ่าน",
+      "detail": "อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น สร้างโครงตามหัวข้อ เว็บ ของ CONTRACT ให้บล็อกอื่นเติมไฟล์ได้ทันที",
+      "timeout": 2700
+    },
+    {
+      "id": "B02",
+      "title": "โลโก้ของเว็บ",
+      "size": "S",
+      "depends_on": [],
+      "skill": "image",
+      "difficulty": 1,
+      "output": "web/public/logo.png",
+      "done": "PNG สี่เหลี่ยมจัตุรัส ไอคอนกล้องจราจรกับรถ 3 คัน ไม่มีตัวอักษร",
+      "detail": "โลโก้ RoadCount แบบเรียบ ไอคอนกล้องจราจรกับรถ 3 คัน โทนน้ำเงินเข้มและเขียวอมฟ้า พื้นหลังเรียบ ไม่มีตัวอักษร",
+      "timeout": 900
+    },
+    {
+      "id": "B03",
+      "title": "ฐานข้อมูล บัญชี และเซสชัน",
+      "size": "M",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "web/db/schema.ts",
+      "done": "tsc ผ่าน · migrate() รันซ้ำได้ · มีครบทุกตารางใน ER และ 4 บัญชี",
+      "detail": "อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น สร้างตามหัวข้อ db, schema, instrumentation และ auth",
+      "timeout": 2700
+    },
+    {
+      "id": "B04",
+      "title": "กติกา รายงาน และ Unit test",
+      "size": "M",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "review",
+      "difficulty": 3,
+      "output": "web/lib/rules.ts",
+      "done": "ฟังก์ชันครบตาม CONTRACT · web/tests/rules.test.ts ครอบคลุมทุกแถวใน docs/TEST-DATA.md ที่ทดสอบโดยไม่ใช้ฐานข้อมูลได้ และผ่านทั้งหมด · BUG_MODE=1 ผิดเฉพาะ 3 ข้อใน docs/BUGS-SECRET.md",
+      "detail": "อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น เขียนกติกา R1–R4 และ G1–G10 ไฟล์เดียว พร้อมทดสอบค่าขอบ อ้างอิง /workspace/cwn/a/docs/REQUIREMENTS.md /workspace/cwn/a/docs/TEST-DATA.md /workspace/cwn/a/docs/BUGS-SECRET.md",
+      "timeout": 2700,
+      "worker": "yolo",
+      "max_rounds": 2
+    },
+    {
+      "id": "B05",
+      "title": "mock-ai และ NGINX โหมดจำลอง",
+      "size": "S",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "nginx/default.conf.template",
+      "done": "mock ตอบตามชื่อไฟล์ รวม poison และ fail2 · ไม่มี key ได้ 401 · ล็อกตรงรูปแบบ hw · มี least_conn และ failover",
+      "detail": "อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น สร้าง mock-ai/server.js, mock-ai/Dockerfile และ template ของ NGINX ปรับ docker-compose.yml ได้เฉพาะ service nginx และ mock-ai",
+      "timeout": 2700
+    },
+    {
+      "id": "B06",
+      "title": "Outbox Dispatcher",
+      "size": "L",
+      "depends_on": [
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "skill": "review",
+      "difficulty": 3,
+      "output": "web/dispatcher/index.ts",
+      "done": "หยิบงาน 4:1 ใน transaction เดียว · seq ต่อเนื่อง · ไม่เกิน 3 ครั้ง · ทนการรีสตาร์ทและ reset ระหว่างงานค้าง · upstream_stats ถูกเมื่อ X-Upstream มีหลายที่อยู่",
+      "detail": "อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น เขียน web/lib/ai.ts และ web/dispatcher/index.ts ตาม DESIGN หัวข้อ 5 และ 6",
+      "timeout": 2700,
+      "worker": "yolo",
+      "max_rounds": 2
+    },
+    {
+      "id": "B07",
+      "title": "API ทุกเส้นทาง",
+      "size": "L",
+      "depends_on": [
+        "B03",
+        "B04"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "web/app/api/submit/route.ts",
+      "done": "ครบทุก route ในตาราง API · สิทธิ์ตรวจที่เซิร์ฟเวอร์ · G6 ใช้ advisory lock ใน transaction เดียวกับการบันทึก · tsc ผ่าน",
+      "detail": "อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น เขียน route ทั้งหมดในตาราง API ของเว็บ",
+      "timeout": 2700
+    },
+    {
+      "id": "B08",
+      "title": "หน้าเว็บทุกหน้า",
+      "size": "L",
+      "depends_on": [
+        "B02",
+        "B07"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "web/app/results/page.tsx",
+      "done": "ครบทุกหน้าและทุก data-testid กับ data-* ใน DESIGN หัวข้อ 7 ส่วนที่ 4 · build-stamp ทุกหน้า · /results อัปเดตเองทุก 1 วินาทีและรองรับ 300 แถว · next build ผ่าน",
+      "detail": "อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น ออกแบบให้อ่านง่าย ภาษาไทย ใช้ได้ทั้งจอใหญ่และมือถือ สถานะแต่ละแบบมีสีและข้อความ มีตัวกรองตามสถานะแต่ค่าเริ่มต้นต้องแสดงทุกแถว ไม่ใช้ emoji",
+      "timeout": 2700
+    },
+    {
+      "id": "B09",
+      "title": "เตรียมข้อมูลและเทรนโมเดล",
+      "size": "L",
+      "depends_on": [
+        "B01"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "ai/train/train.py",
+      "done": "py_compile ผ่าน · ไม่มีการโหลด split test · ไฟล์ผลครบตาม CONTRACT · มีเทสต์ของกติกาและตัวชี้วัดใน ai/common ตรงกับตัวอย่างคำนวณในโจทย์",
+      "detail": "อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น อ่าน /workspace/cwn/a/spec/PROBLEM.md หัวข้อ 2 3 6 และโค้ดอ้างอิงใน /workspace/cwn/a/ref/train เครื่องนี้ไม่มี GPU จึงตรวจด้วยข้อมูลจำลองขนาดเล็กเท่านั้น ห้ามดาวน์โหลด Dataset เต็ม",
+      "timeout": 2700
+    },
+    {
+      "id": "B10",
+      "title": "Serving 2 GPU และ NGINX",
+      "size": "M",
+      "depends_on": [
+        "B09"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "ai/serve/cluster.sh",
+      "done": "bash -n ผ่าน · ครบ c1 c2 c3 · โหมดจำลองเปิดและตอบคำขอได้จริงบนเครื่องนี้ · ไม่มี key ในไฟล์",
+      "detail": "อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น โค้ดอ้างอิงอยู่ใน /workspace/cwn/a/ref/serve",
+      "timeout": 2700
+    },
+    {
+      "id": "B11",
+      "title": "วัดคุณภาพ ยิงโหลด และ Failover",
+      "size": "M",
+      "depends_on": [
+        "B10"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "ai/loadgen/loadgen.py",
+      "done": "ซ้อมแบบ --rehearsal กับโหมดจำลองผ่านทั้ง eval loadgen failover summarize · ไฟล์ครบทุกช่องตามโจทย์ · เทสต์ percentile ผ่าน",
+      "detail": "อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น อ่าน /workspace/cwn/a/spec/README.md หัวข้อ การวัดคุณภาพบนชุดวัดผลลับ การวัด Serving และรูปแบบของไฟล์ผล ให้ครบทุกบรรทัด โค้ดอ้างอิงอยู่ใน /workspace/cwn/a/ref/serve",
+      "timeout": 2700
+    },
+    {
+      "id": "B12",
+      "title": "Live Training Dashboard และ timelapse",
+      "size": "M",
+      "depends_on": [
+        "B09"
+      ],
+      "skill": "yolo",
+      "difficulty": 2,
+      "output": "dashboard/capture.mjs",
+      "done": "เปิดด้วยข้อมูลจำลองได้ครบ 4 ช่อง · จับภาพทดสอบ 2 ภาพห่างกัน 20 วินาที ขนาด 1280x720 ≤ 150 KB · เบลอก่อนจับเสมอ",
+      "detail": "อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น อ่าน /workspace/cwn/a/spec/README.md ขั้นที่ 4 ของระบบหลักฐาน",
+      "timeout": 2700
+    },
+    {
+      "id": "B13",
+      "title": "รวมระบบและ Smoke test",
+      "size": "M",
+      "depends_on": [
+        "B06",
+        "B08",
+        "B11",
+        "B12"
+      ],
+      "skill": "yolo",
+      "difficulty": 3,
+      "output": "TEST.md",
+      "done": "docker compose up -d --build แล้ว /api/health ตอบ 200 · unit test ผ่าน · smoke test ครอบคลุม V1–V17 ของโจทย์ผ่านทุกข้อ · TEST.md บันทึกผลจริงรวมข้อที่ไม่ผ่าน",
+      "detail": "อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น เขียน smoke test ที่ app/smoke/smoke.mjs เรียกผ่าน HTTP จริงตาม /workspace/cwn/a/spec/README.md หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ ส่วนที่ 5 แก้ไฟล์ที่ผิดได้ทุกบล็อก จบแล้วสั่ง docker compose down -v ลบเฉพาะของโปรเจกต์นี้",
+      "timeout": 2700,
+      "exclusive": true
+    }
+  ]
+}

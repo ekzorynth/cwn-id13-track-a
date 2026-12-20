@@ -1,0 +1,6 @@
+# ติดตั้งบน image pytorch/pytorch:<รุ่น>-cuda12.x-cudnn9-runtime (torch และ torchvision มากับ image)
+# ถ้า import cv2 ล้ม: apt-get install -y libgl1 libglib2.0-0
+ultralytics==8.4.250
+huggingface_hub>=0.30
+pyarrow>=15
+matplotlib>=3.8

@@ -1,0 +1,123 @@
+{
+ "run_id": "roadcount-fix1",
+ "mode": "run",
+ "goal": "แก้ข้อบกพร่องที่พบจากการตรวจรับ RoadCount",
+ "created": "2026-12-20T10:17:20+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "FX1": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "FX1",
+    "account": "yolo",
+    "prompt": "อ่าน /workspace/cwn/a/CONTRACT.md ก่อน แล้วแก้ในโฟลเดอร์ /workspace/plans/roadcount/app/web\nปัญหา: หน้า /telemetry และ /results แสดงแถวหลังจากโหลด API ฝั่งเบราว์เซอร์เสร็จเท่านั้น ชุดทดสอบภายนอกที่อ่านทันทีหลังเปิดหน้าจึงเห็น 0 แถว\nต้องได้: เซิร์ฟเวอร์ส่งข้อมูลรอบแรกมาใน HTML แบบเดียวกับที่หน้า /report ทำอยู่ แล้วฝั่งเบราว์เซอร์อัปเดตต่อทุก 1 วินาทีเหมือนเดิม ใช้ query เดียวกับ API ห้ามเขียนซ้ำ สิทธิ์ต้องเหมือนเดิม ห้ามมี hydration error (ระวังเวลาที่จัดรูปแบบต่าง timezone ให้ใช้ Asia/Bangkok เสมอ)\nตรวจ: tsc ผ่าน · npm test ผ่าน · next build ผ่าน ตอบสั้นว่าแก้ไฟล์ใด",
+    "cwd": "/workspace/plans/roadcount/app",
+    "timeout": 1800,
+    "difficulty": 3,
+    "type": "task",
+    "depends_on": [],
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-20T10:17:32+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "ตอนนี้หน้า /results และ /telemetry ส่งข้อมูลรอบแรกมาใน HTML จากเซิร์ฟเวอร์แล้ว ทำแบบเดียวกับหน้า /report จากนั้นเบราว์เซอร์อ่านใหม่ทุก 1 วินาทีเหมือนเดิม tsc, `npm test` (fail 0) และ `next build` ผ่าน แต่ยังไม่ได้เปิดหน้าจริงที่ต่อฐานข้อมูล จึงยังไม่ได้ยืนยันกับชุดทดสอบภายนอก และยังไม่ได้ดูในเบราว์เซอร์ว่าไม่มี hydration error\n\n**ไฟล์ใหม่**\n- `web/lib/live.ts`: ย้าย query ของ results และ telemetry มาไว้ที่นี่ที่เดียว คือ `getResults(unit)` กับ `getTelemetry()` ทั้ง API และหน้าเว็บเรียกฟังก์ชันเดียวกัน\n- `web/components/time.ts`: แสดงเวลาเป็น Asia/Bangkok (UTC+7) โดยคำนวณเอง ไม่ขึ้นกับ timezone ของเครื่อง ผลที่ได้ตรงกับรูปแบบเดิม เช่น `21 ธ.ค. 00:30:05` เวลาที่ฝั่งเซิร์ฟเวอร์และเบราว์เซอร์แสดงจึงตรงกัน ไม่เกิด hydration error\n\n**ไฟล์ที่แก้**\n- `web/app/api/results/route.ts` และ `web/app/api/telemetry/route.ts`: เรียกใช้ `lib/live.ts` ส่วนการตรวจสิทธิ์และรูปแบบ JSON ที่ส่งกลับไม่เปลี่ยน\n- `web/app/results/page.tsx` และ `web/app/telemetry/page.tsx`: ดึงข้อมูลรอบแรกที่เซิร์ฟเวอร์แล้วส่งให้หน้าเว็บ\n  - สิทธิ์เหมือน API: staff เห็นเฉพาะหน่วยงานตัวเอง\n  - ถ้า staff ไม่มีหน่วยงาน หรืออ่านข้อมูลไม่สำเร็จ หน้าจะไม่ส่งข้อมูลรอบแรก แล้วให้เบราว์เซอร์โหลดเองแบบเดิม\n- `web/components/ResultsView.tsx` และ `web/components/TelemetryView.tsx`: เริ่มจากข้อมูลที่เซิร์ฟเวอร์ส่งมา แล้วเริ่มอ่านรอบถัดไปหลัง 1 วินาที เวลาที่แสดงใช้ฟังก์ชันใน `time.ts` แทน `toLocaleTimeString` และ `Intl` ส่วน `ResultItem` ยัง export จากไฟล์เดิม เพราะ `OverrideDialog.tsx` ใช้อยู่",
+   "error": "",
+   "out": "/workspace/.agent-team/roadcount-fix1/out/FX1.md",
+   "ended": "2026-12-20T10:19:37+07:00",
+   "duration_s": 124.6,
+   "review": null
+  },
+  "FX2": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "FX2",
+    "account": "yolo",
+    "prompt": "แก้ /workspace/plans/roadcount/app/dashboard/capture.mjs (และ server.mjs เฉพาะถ้าจำเป็น) อ่านทั้งไฟล์ก่อน\n1) จังหวะ: ตอนนี้โหลดหน้า Vast.ai ก่อนจับทุกครั้ง เวลาที่จับจริงจึงแกว่งตามความเร็วเว็บ ให้แยกเป็น 2 วงจร: วงจรหลังรีเฟรชภาพหน้า Vast.ai อย่างต่อเนื่องในแท็บของตัวเอง (ห้ามทับซ้อนกันเอง) และวงจรจับ dashboard ตรงเวลาทุก 20 วินาที คลาดไม่เกิน 1 วินาที โดยเปิดหน้า dashboard ค้างไว้ ไม่โหลดใหม่ทุกรอบ scp ต้องไม่บล็อกวงจรจับภาพและลองซ้ำได้ภายใน 60 วินาทีหลังจับ\n2) เบลอไม่สำเร็จหรือหน้า Vast.ai โหลดไม่ได้: ใช้ภาพ Vast.ai ล่าสุดที่ผ่านการตรวจแล้วต่อ ไม่ทิ้งภาพรอบนั้น และแสดงเวลา UTC ของภาพ Vast.ai ในช่องที่ 1 ให้รู้ว่าเก่าแค่ไหน ยังไม่เคยมีภาพที่ผ่านการตรวจเลยห้ามเริ่มจับ ให้รอ เขียนไฟล์ภาพ vast.jpg แบบ atomic (เขียนไฟล์ชั่วคราวแล้ว rename)\n3) เบลอเพิ่ม: หน้า Vast.ai จริงมีชื่อบัญชีที่ตัดจากอีเมลแล้วลงท้ายด้วย ... อยู่บนสุดของแถบซ้าย เช่น abcdef12... เหนือคำว่า Individual และมี Credit: $10.00 มุมขวาบน ให้เบลอกล่องบัญชีทั้งกล่อง (หา element ที่มีข้อความ Individual หรือ Team แล้วเบลอ container ของมัน) และเบลอ Credit ทั้งกล่อง ตรวจซ้ำก่อนบันทึกว่าทั้ง 2 จุดถูกเบลอ แต่ป้ายเครื่อง จำนวน GPU uptime และราคาต่อชั่วโมงต้องยังอ่านได้ ปรับหน้า Vast จำลองให้มี 2 จุดนี้ด้วย\n4) รันบน macOS ที่ไม่มี Chromium ของ Playwright ได้: รับ --channel chrome ส่งให้ chromium.launch และหา playwright จากโฟลเดอร์ global ของ npm ได้ (npm root -g ตามด้วย @playwright/cli/node_modules/playwright)\nตรวจ: รัน --mock --count 4 แล้วเวลาในล็อกห่างกัน 20 วินาที คลาดไม่เกิน 1 วินาที และเปิดดูภาพจริงว่าเบลอครบ ตอบสั้นว่าผลเป็นอย่างไร",
+    "cwd": "/workspace/plans/roadcount/app",
+    "timeout": 1800,
+    "difficulty": 3,
+    "type": "task",
+    "depends_on": [],
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-20T10:17:32+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "ทั้ง 4 ข้อแก้แล้วใน `dashboard/capture.mjs` และผ่านการทดสอบด้วยหน้า Vast จำลอง ยกเว้น `--channel chrome` ที่ยังไม่ได้ลองจริง เพราะเครื่องนี้ไม่มี Chrome ไม่ได้แก้ `server.mjs` หรือ `index.html` และยังไม่ได้ลองกับหน้า Vast.ai จริง\n\n**ผลรัน `--mock --count 4`:** จับได้ 4 ภาพ ห่างกัน 20.002 / 19.998 / 20.000 วินาที แต่ละภาพคลาดจากเวลาที่ตั้งไว้ 2–4 ms ภาพละประมาณ 42 KB\n\n**ภาพที่เปิดดู:**\n- เบลอแล้ว: กล่องบัญชีทั้งกล่อง (วงกลมรูปโปรไฟล์ ชื่อ `abcdef12...` และ `Individual`), กล่อง `Credit: $10.00` ทั้งกล่อง, อีเมล และ API key\n- ยังอ่านได้: ป้าย `hw-13a-4hkfa7`, `2x RTX 4090`, uptime และ `$0.79/hr`\n- รอบแรกยังเบลอแค่ชื่อกับ Individual ไม่รวมวงกลมรูปโปรไฟล์ แก้ให้เบลอทั้งกล่องแล้วรันใหม่ ผ่าน\n\n**ทดสอบเพิ่ม:**\n- **หน้า Vast ล่มหรือเบลอไม่ผ่าน** (`--mock-flaky`): ใช้ภาพเก่าที่ผ่านการตรวจแล้วต่อ ยังจับครบทุกรอบตรงเวลา ช่องที่ 1 แสดง \"ภาพ HH:MM:SS UTC (อายุ Ns)\" และประทับเวลาลงในภาพ Vast ด้วย\n- **scp ไปเครื่องที่ต่อไม่ได้:** การจับไม่ถูกบล็อก scp ลองซ้ำ 12 ครั้งแล้วเลิกที่ 60 วินาทีหลังจับ\n\n**ทำงานยังไง:**\n- วงจร Vast รีเฟรชหน้าทีละรอบ ไม่ทับซ้อนกัน แล้วเขียน `vast.jpg` และภาพ frame แบบเขียนไฟล์ชั่วคราวแล้ว rename\n- หน้า dashboard เปิดค้างไว้ ไม่โหลดใหม่ทุกรอบ ก่อนจับประมาณ 1.5 วินาทีจะดึงภาพ Vast ล่าสุดมาใส่ช่องที่ 1\n- ถ้ายังไม่มีภาพ Vast ที่ผ่านการตรวจ จะรอ ไม่เริ่มจับ\n- เบลอไม่ทั่วก็ไม่บันทึก ถ้าเบลอเกินจนป้ายเครื่อง จำนวน GPU uptime หรือราคาต่อชั่วโมงอ่านไม่ได้ก็ไม่บันทึกเช่นกัน\n- หา playwright จาก `npm root -g` แล้วต่อด้วย `@playwright/cli/node_modules/playwright` และลองโฟลเดอร์ global ปกติของ Homebrew ด้วย\n\n**ข้อควรรู้ตอนใช้จริง:** ถ้าหน้า Vast.ai จริงหาข้อความ Individual/Team หรือ Credit ไม่เจอ ระบบจะถือว่าตรวจไม่ผ่าน ถ้าเป็นแบบนี้ตั้งแต่เริ่ม จะรอไปเรื่อยๆ ไม่จับเลย ถ้าเว็บเปลี่ยนหน้าตา ใส่ `--no-require-account` เพื่อปิดเงื่อนไขนี้ได้",
+   "error": "",
+   "out": "/workspace/.agent-team/roadcount-fix1/out/FX2.md",
+   "ended": "2026-12-20T10:24:57+07:00",
+   "duration_s": 445.3,
+   "review": null
+  }
+ },
+ "accounts": {
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 4.2s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-20T10:17:25+07:00",
+    "source": "/usage",
+    "session_pct": 41,
+    "session_resets": "",
+    "week_pct": 7,
+    "week_resets": ""
+   }
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 4.1s",
+   "role": "ลูกทีม",
+   "stopped": true,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-20T10:17:28+07:00",
+    "source": "/usage",
+    "session_pct": 87,
+    "session_resets": "",
+    "week_pct": 30,
+    "week_resets": ""
+   },
+   "stop_reason": "โควตา 87% ≥ เกณฑ์ 80%"
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "yolo1",
+  "yolo2"
+ ]
+}

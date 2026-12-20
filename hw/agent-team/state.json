@@ -1,0 +1,581 @@
+{
+ "run_id": "roadcount-20261220-092840",
+ "mode": "run",
+ "goal": "สร้างระบบ RoadCount (แทร็ก A ป้ายเครื่อง hw-13a-4hkfa7): เว็บโหมดจำลองพอร์ต 3430 และสคริปต์เทรน เปิดบริการ วัดผลบน GPU",
+ "created": "2026-12-20T09:28:41+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "B01": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B01",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/roadcount/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (แทร็ก A ป้ายเครื่อง hw-13a-4hkfa7): เว็บโหมดจำลองพอร์ต 3430 และสคริปต์เทรน เปิดบริการ วัดผลบน GPU\nคุณรับผิดชอบบล็อก B01 (1 ใน 13 บล็อก): โครงโปรเจกต์ Docker และ Next.js\nรายละเอียดงาน: อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น สร้างโครงตามหัวข้อ เว็บ ของ CONTRACT ให้บล็อกอื่นเติมไฟล์ได้ทันที\nไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount/app/docker-compose.yml (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker compose config ผ่านหลัง cp .env.example .env · web/package-lock.json ตรงกับ package.json · npm ci และ tsc ผ่าน\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ docker-compose.yml\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "cyolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-20T09:28:48+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/roadcount/app/docker-compose.yml` และไฟล์ B01 ครบ 9 ไฟล์ตาม CONTRACT ผ่าน `docker compose config`, `npm ci`, `tsc` และ `tsx`",
+   "error": "",
+   "out": "/workspace/.agent-team/roadcount-20261220-092840/out/B01.md",
+   "ended": "2026-12-20T09:30:09+07:00",
+   "duration_s": 81.7,
+   "review": null
+  },
+  "B02": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": "image",
+   "type": "image",
+   "pinned": false,
+   "difficulty": 1,
+   "spec_node": {
+    "id": "B02",
+    "depends_on": [],
+    "difficulty": 1,
+    "cwd": "/workspace/plans/roadcount/app",
+    "timeout": 900,
+    "type": "image",
+    "account": "cyolo",
+    "path": "/workspace/plans/roadcount/app/web/public/logo.png",
+    "prompt": "โลโก้ของเว็บ. โลโก้ RoadCount แบบเรียบ ไอคอนกล้องจราจรกับรถ 3 คัน โทนน้ำเงินเข้มและเขียวอมฟ้า พื้นหลังเรียบ ไม่มีตัวอักษร (ภาพสำหรับโปรเจกต์: สร้างระบบ RoadCount (แทร็ก A ป้ายเครื่อง hw-13a-4hkfa7): เว็บโหมดจำลองพอร์ต 3430 และสคริปต์เทรน เปิดบริการ วัดผลบน GPU) เงื่อนไขที่ต้องครบ: PNG สี่เหลี่ยมจัตุรัส ไอคอนกล้องจราจรกับรถ 3 คัน ไม่มีตัวอักษร",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-20T09:28:48+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "low",
+   "value": "/workspace/plans/roadcount/app/web/public/logo.png",
+   "error": "",
+   "out": "/workspace/.agent-team/roadcount-20261220-092840/out/B02.md",
+   "ended": "2026-12-20T09:29:28+07:00",
+   "duration_s": 40.7,
+   "review": "PNG ตรวจ signature แล้ว: /workspace/plans/roadcount/app/web/public/logo.png"
+  },
+  "B03": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B03",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/roadcount/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (แทร็ก A ป้ายเครื่อง hw-13a-4hkfa7): เว็บโหมดจำลองพอร์ต 3430 และสคริปต์เทรน เปิดบริการ วัดผลบน GPU\nคุณรับผิดชอบบล็อก B03 (1 ใน 13 บล็อก): ฐานข้อมูล บัญชี และเซสชัน\nรายละเอียดงาน: อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น สร้างตามหัวข้อ db, schema, instrumentation และ auth\nไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount/app/web/db/schema.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): tsc ผ่าน · migrate() รันซ้ำได้ · มีครบทุกตารางใน ER และ 4 บัญชี\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/roadcount/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ Docker และ Next.js)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/db/schema.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-20T09:30:10+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียนไฟล์ B03 ครบทั้ง 5 ไฟล์ใน `/workspace/plans/roadcount/app/web/`: `db/schema.ts`, `db/migrate.ts`, `lib/db.ts`, `lib/auth.ts` และ `instrumentation.ts` ผมเพิ่ม `lib/password.ts` (scrypt hash/verify) ที่ไม่อยู่ในตารางเจ้าของไฟล์ เพราะทั้ง `migrate.ts` และ `auth.ts` ใช้ร่วมกัน\n\n- **migrate():** ทดสอบกับ Postgres 17 จริง รันซ้ำและรันพร้อมกัน 2 ครั้งผ่าน ได้ครบ 6 ตารางตาม ER, 4 บัญชี (`staff1`, `staff2`, `reviewer1`, `admin1`) และ `dispatcher_state` 1 แถว ตรวจรหัสผ่าน `Hw-test-pass` ผ่านด้วย\n- **tsc:** ยังไม่ผ่านเต็มตัว เหลือ error เดียวคือ `instrumentation.ts` หา `./dispatcher/index` ไม่เจอ เพราะไฟล์นั้นเป็นของ B06 และยังไม่มี น่าจะหายเองเมื่อ B06 เขียนเสร็จ\n- **ไม่ได้ทดสอบ:** `lib/auth.ts` กับ `instrumentation.ts` ผ่านแค่ tsc ยังไม่ได้รันจริง",
+   "error": "",
+   "out": "/workspace/.agent-team/roadcount-20261220-092840/out/B03.md",
+   "ended": "2026-12-20T09:31:54+07:00",
+   "duration_s": 103.6,
+   "review": null
+  },
+  "B04": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B04",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/roadcount/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (แทร็ก A ป้ายเครื่อง hw-13a-4hkfa7): เว็บโหมดจำลองพอร์ต 3430 และสคริปต์เทรน เปิดบริการ วัดผลบน GPU\nคุณรับผิดชอบบล็อก B04 (1 ใน 13 บล็อก): กติกา รายงาน และ Unit test\nรายละเอียดงาน: อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น เขียนกติกา R1–R4 และ G1–G10 ไฟล์เดียว พร้อมทดสอบค่าขอบ อ้างอิง /workspace/cwn/a/docs/REQUIREMENTS.md /workspace/cwn/a/docs/TEST-DATA.md /workspace/cwn/a/docs/BUGS-SECRET.md\nไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount/app/web/lib/rules.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ฟังก์ชันครบตาม CONTRACT · web/tests/rules.test.ts ครอบคลุมทุกแถวใน docs/TEST-DATA.md ที่ทดสอบโดยไม่ใช้ฐานข้อมูลได้ และผ่านทั้งหมด · BUG_MODE=1 ผิดเฉพาะ 3 ข้อใน docs/BUGS-SECRET.md\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/roadcount/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ Docker และ Next.js)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/lib/rules.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "cyolo",
+    "criteria": "ฟังก์ชันครบตาม CONTRACT · web/tests/rules.test.ts ครอบคลุมทุกแถวใน docs/TEST-DATA.md ที่ทดสอบโดยไม่ใช้ฐานข้อมูลได้ และผ่านทั้งหมด · BUG_MODE=1 ผิดเฉพาะ 3 ข้อใน docs/BUGS-SECRET.md · ไฟล์ /workspace/plans/roadcount/app/web/lib/rules.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+    "max_rounds": 2,
+    "review_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "started": "2026-12-20T09:30:10+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "high",
+   "rounds": 1,
+   "value": "B04 เสร็จ ผ่านเกณฑ์ครบ: เขียน `/workspace/plans/roadcount/app/web/lib/rules.ts` พร้อม `web/lib/report.ts` · `web/lib/image.ts` · `web/tests/rules.test.ts` ตามตารางเจ้าของไฟล์ใน CONTRACT\n`npm test` ผ่าน 77/77 · `BUG_MODE=1` ไม่ผ่านเฉพาะ TC-R2-2, TC-R3-2 และ TC-R4-2 · ลอง SQL รายงานกับ PostgreSQL 17 ชั่วคราวแล้ว ตัดวันตามเวลาไทยถูกต้อง · `tsc` ไม่มี error ในไฟล์ของ B04 เหลือ 1 จุดที่ `instrumentation.ts` เพราะยังไม่มี `dispatcher/index.ts` ของ B06",
+   "error": "",
+   "out": "/workspace/.agent-team/roadcount-20261220-092840/out/B04.md",
+   "ended": "2026-12-20T09:33:11+07:00",
+   "duration_s": 181.1,
+   "review": "APPROVED รอบ 1 โดย cyolo1"
+  },
+  "B05": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B05",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/roadcount/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (แทร็ก A ป้ายเครื่อง hw-13a-4hkfa7): เว็บโหมดจำลองพอร์ต 3430 และสคริปต์เทรน เปิดบริการ วัดผลบน GPU\nคุณรับผิดชอบบล็อก B05 (1 ใน 13 บล็อก): mock-ai และ NGINX โหมดจำลอง\nรายละเอียดงาน: อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น สร้าง mock-ai/server.js, mock-ai/Dockerfile และ template ของ NGINX ปรับ docker-compose.yml ได้เฉพาะ service nginx และ mock-ai\nไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount/app/nginx/default.conf.template (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): mock ตอบตามชื่อไฟล์ รวม poison และ fail2 · ไม่มี key ได้ 401 · ล็อกตรงรูปแบบ hw · มี least_conn และ failover\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/roadcount/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ Docker และ Next.js)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ nginx/default.conf.template\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-20T09:30:10+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียนไฟล์ที่ได้รับมอบหมายครบ: `/workspace/plans/roadcount/app/nginx/default.conf.template` พร้อม `mock-ai/server.js` และ `mock-ai/Dockerfile` ไม่ได้แก้ `docker-compose.yml`\n\nผ่านเกณฑ์เสร็จทุกข้อ ทดสอบจริงกับ container ชุดชั่วคราว (ลบทิ้งแล้ว):\n- **mock ตอบตามชื่อไฟล์:** `c2_b1_t1_a.jpg` ได้ car 2, bus 1, truck 1 ส่วนชื่อที่ไม่ตรงรูปแบบได้ `c5_b0_t0`\n- **`poison` / `fail2`:** `poison` ได้ 500 ทุกครั้ง `fail2` ได้ 500 เมื่อ `X-Attempt` ≤ 2 แล้วตอบปกติที่ครั้งที่ 3\n- **401:** ไม่มี key หรือ key ผิดได้ 401\n- **ล็อก:** `/logs/nginx_access.log` ตรงรูปแบบ `hw` ที่ลงท้ายด้วย `hw-13a-4hkfa7`\n- **`least_conn` และ failover:** ส่ง 4 คำขอพร้อมกัน กระจายไปทั้ง 2 upstream พอหยุด `mock-ai-0` คำขอถัดไปถูกลองที่ตัวที่สองและได้ 200 ไม่มี 5xx",
+   "error": "",
+   "out": "/workspace/.agent-team/roadcount-20261220-092840/out/B05.md",
+   "ended": "2026-12-20T09:31:32+07:00",
+   "duration_s": 81.9,
+   "review": null
+  },
+  "B09": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B09",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/roadcount/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (แทร็ก A ป้ายเครื่อง hw-13a-4hkfa7): เว็บโหมดจำลองพอร์ต 3430 และสคริปต์เทรน เปิดบริการ วัดผลบน GPU\nคุณรับผิดชอบบล็อก B09 (1 ใน 13 บล็อก): เตรียมข้อมูลและเทรนโมเดล\nรายละเอียดงาน: อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น อ่าน /workspace/cwn/a/spec/PROBLEM.md หัวข้อ 2 3 6 และโค้ดอ้างอิงใน /workspace/cwn/a/ref/train เครื่องนี้ไม่มี GPU จึงตรวจด้วยข้อมูลจำลองขนาดเล็กเท่านั้น ห้ามดาวน์โหลด Dataset เต็ม\nไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount/app/ai/train/train.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): py_compile ผ่าน · ไม่มีการโหลด split test · ไฟล์ผลครบตาม CONTRACT · มีเทสต์ของกติกาและตัวชี้วัดใน ai/common ตรงกับตัวอย่างคำนวณในโจทย์\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/roadcount/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ Docker และ Next.js)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/train/train.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-20T09:30:10+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "high",
+   "value": "เขียนไฟล์ของ B09 ครบแล้ว: `ai/common/hw.py` และ `ai/train/{train.py, prepare_data.py, test_common.py, requirements.txt}` (พาธเต็มอยู่ใต้ `/workspace/plans/roadcount/app/`)\nผ่านเกณฑ์เสร็จทุกข้อ: `py_compile` ผ่าน, ไม่โหลด split `test`, เทสต์ 16 ข้อผ่านและตรงกับตัวอย่างคำนวณในโจทย์ ซ้อมเทรนด้วยภาพสังเคราะห์บน CPU จนได้ไฟล์ผลครบ แต่ยังไม่ได้รันบน GPU หรือด้วย Dataset จริง",
+   "error": "",
+   "out": "/workspace/.agent-team/roadcount-20261220-092840/out/B09.md",
+   "ended": "2026-12-20T09:38:58+07:00",
+   "duration_s": 528.6,
+   "review": null
+  },
+  "B06": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B06",
+    "depends_on": [
+     "B03",
+     "B04",
+     "B05"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/roadcount/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (แทร็ก A ป้ายเครื่อง hw-13a-4hkfa7): เว็บโหมดจำลองพอร์ต 3430 และสคริปต์เทรน เปิดบริการ วัดผลบน GPU\nคุณรับผิดชอบบล็อก B06 (1 ใน 13 บล็อก): Outbox Dispatcher\nรายละเอียดงาน: อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น เขียน web/lib/ai.ts และ web/dispatcher/index.ts ตาม DESIGN หัวข้อ 5 และ 6\nไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount/app/web/dispatcher/index.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): หยิบงาน 4:1 ใน transaction เดียว · seq ต่อเนื่อง · ไม่เกิน 3 ครั้ง · ทนการรีสตาร์ทและ reset ระหว่างงานค้าง · upstream_stats ถูกเมื่อ X-Upstream มีหลายที่อยู่\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/roadcount/app/web/db/schema.ts (ผลของ B03: ฐานข้อมูล บัญชี และเซสชัน)\n- /workspace/plans/roadcount/app/web/lib/rules.ts (ผลของ B04: กติกา รายงาน และ Unit test)\n- /workspace/plans/roadcount/app/nginx/default.conf.template (ผลของ B05: mock-ai และ NGINX โหมดจำลอง)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/dispatcher/index.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "cyolo",
+    "criteria": "หยิบงาน 4:1 ใน transaction เดียว · seq ต่อเนื่อง · ไม่เกิน 3 ครั้ง · ทนการรีสตาร์ทและ reset ระหว่างงานค้าง · upstream_stats ถูกเมื่อ X-Upstream มีหลายที่อยู่ · ไฟล์ /workspace/plans/roadcount/app/web/dispatcher/index.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+    "max_rounds": 2,
+    "review_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B03",
+    "B04",
+    "B05"
+   ],
+   "started": "2026-12-20T09:33:11+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6.3-astra",
+   "effort": "high",
+   "rounds": 1,
+   "value": "I wrote `web/dispatcher/index.ts` and `web/lib/ai.ts`. Both type-check clean, and a test against a real Postgres 17 with a fake AI server passed every completion criterion. The test script and container were removed afterwards, so there's no test file left behind.\n\n- **4:1 picking in one transaction, contiguous seq:** the order came out u1–u4, n1, u5, u6, n2…, with seq running 1–15 without gaps.\n- **No more than 3 attempts:** `fail2` became OK on attempt 3, `poison` became ERROR after exactly 3 calls, and `attempts` is saved before every send.\n- **Survives a restart:** a leftover PROCESSING item with attempts=2 was sent once more (attempt 3) and kept its seq. One with attempts=3 became ERROR without being sent again.\n- **Reset while work is in flight:** results from old jobs are discarded, nothing crashes and no counters go up. This held both with the helper and with a plain SQL reset, even when the new item reused the same id and seq.\n- **`upstream_stats` with several addresses:** `\"a, b\"` gives a: count=0, `last_ok`=false and b: count=1, `last_ok`=true.\n\n`callModel` takes an optional third argument, `signal`, so a pending call can be cancelled during a reset. The contract's two-argument call still works.",
+   "error": "",
+   "out": "/workspace/.agent-team/roadcount-20261220-092840/out/B06.md",
+   "ended": "2026-12-20T09:37:59+07:00",
+   "duration_s": 287.9,
+   "review": "APPROVED รอบ 1 โดย cyolo1"
+  },
+  "B07": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B07",
+    "depends_on": [
+     "B03",
+     "B04"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/roadcount/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (แทร็ก A ป้ายเครื่อง hw-13a-4hkfa7): เว็บโหมดจำลองพอร์ต 3430 และสคริปต์เทรน เปิดบริการ วัดผลบน GPU\nคุณรับผิดชอบบล็อก B07 (1 ใน 13 บล็อก): API ทุกเส้นทาง\nรายละเอียดงาน: อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น เขียน route ทั้งหมดในตาราง API ของเว็บ\nไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount/app/web/app/api/submit/route.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ครบทุก route ในตาราง API · สิทธิ์ตรวจที่เซิร์ฟเวอร์ · G6 ใช้ advisory lock ใน transaction เดียวกับการบันทึก · tsc ผ่าน\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/roadcount/app/web/db/schema.ts (ผลของ B03: ฐานข้อมูล บัญชี และเซสชัน)\n- /workspace/plans/roadcount/app/web/lib/rules.ts (ผลของ B04: กติกา รายงาน และ Unit test)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/app/api/submit/route.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B03",
+    "B04"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-20T09:33:11+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "Both deliverables are done: every route in the API table is written, and `tsc` passes for my files. The full `tsc` run still fails on one error that belongs to B06: `instrumentation.ts` imports `./dispatcher/index`, which hasn't been written yet. It should pass once B06 adds that file.\n\n- **Files written** (all under `web/app/api/`): `_shared/guard.ts` (shared helper), `health`, `auth/login`, `auth/logout`, `submit`, `results`, `results/[id]/override`, `report`, `report/csv`, `telemetry`, `test/reset`, `test/dispatcher`.\n- **Permissions are checked on the server in every route.** Not logged in returns 401 and the wrong role returns 403. Staff only see results for their own unit.\n- **G6:** `/api/submit` takes `pg_advisory_xact_lock`, counts the pending items, then inserts the whole batch, all in one transaction. Urgent batches skip the lock and the count.\n- **Tested:** I ran the SQL for results (including the history column), telemetry (up/down) and reset against a temporary Postgres 17 container, then deleted it. I haven't called the routes over HTTP, because the app can't start until B06's dispatcher exists.",
+   "error": "",
+   "out": "/workspace/.agent-team/roadcount-20261220-092840/out/B07.md",
+   "ended": "2026-12-20T09:35:19+07:00",
+   "duration_s": 127.2,
+   "review": null
+  },
+  "B10": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B10",
+    "depends_on": [
+     "B09"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/roadcount/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (แทร็ก A ป้ายเครื่อง hw-13a-4hkfa7): เว็บโหมดจำลองพอร์ต 3430 และสคริปต์เทรน เปิดบริการ วัดผลบน GPU\nคุณรับผิดชอบบล็อก B10 (1 ใน 13 บล็อก): Serving 2 GPU และ NGINX\nรายละเอียดงาน: อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น โค้ดอ้างอิงอยู่ใน /workspace/cwn/a/ref/serve\nไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount/app/ai/serve/cluster.sh (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): bash -n ผ่าน · ครบ c1 c2 c3 · โหมดจำลองเปิดและตอบคำขอได้จริงบนเครื่องนี้ · ไม่มี key ในไฟล์\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/roadcount/app/ai/train/train.py (ผลของ B09: เตรียมข้อมูลและเทรนโมเดล)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/serve/cluster.sh\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B09"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-20T09:38:59+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "high",
+   "value": "B10 เสร็จและผ่านเกณฑ์ครบ เขียน `/workspace/plans/roadcount/app/ai/serve/` ได้แก่ `cluster.sh` `server.py` `nginx.conf` `nginx_c1.conf` `nginx_c2.conf` `requirements.txt` · `bash -n` ผ่าน · c1 c2 c3 ในโหมด `FAKE=1` เปิดและตอบ 200 จริงบนเครื่องนี้ · ไม่มี key ในไฟล์\nซ้อม Failover ที่ผู้ใช้ 32 คน ได้ error 0 จาก 5,894 คำขอ · โค้ดโมเดลจริงลองแล้วเฉพาะ c1 และ c2 บน CPU **ยังไม่ได้ลองบน GPU จริง**",
+   "error": "",
+   "out": "/workspace/.agent-team/roadcount-20261220-092840/out/B10.md",
+   "ended": "2026-12-20T09:49:32+07:00",
+   "duration_s": 633.0,
+   "review": null
+  },
+  "B12": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B12",
+    "depends_on": [
+     "B09"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/roadcount/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (แทร็ก A ป้ายเครื่อง hw-13a-4hkfa7): เว็บโหมดจำลองพอร์ต 3430 และสคริปต์เทรน เปิดบริการ วัดผลบน GPU\nคุณรับผิดชอบบล็อก B12 (1 ใน 13 บล็อก): Live Training Dashboard และ timelapse\nรายละเอียดงาน: อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น อ่าน /workspace/cwn/a/spec/README.md ขั้นที่ 4 ของระบบหลักฐาน\nไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount/app/dashboard/capture.mjs (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): เปิดด้วยข้อมูลจำลองได้ครบ 4 ช่อง · จับภาพทดสอบ 2 ภาพห่างกัน 20 วินาที ขนาด 1280x720 ≤ 150 KB · เบลอก่อนจับเสมอ\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/roadcount/app/ai/train/train.py (ผลของ B09: เตรียมข้อมูลและเทรนโมเดล)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ dashboard/capture.mjs\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B09"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-20T09:38:59+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียนไฟล์ครบ 4 ไฟล์ใน `/workspace/plans/roadcount/app/dashboard/` (`capture.mjs`, `agent.py`, `server.mjs`, `index.html`) และทดสอบด้วยข้อมูลจำลองผ่านเกณฑ์แล้ว\n\n- เปิดด้วยข้อมูลจำลองได้ครบ 4 ช่อง\n- จับภาพ 2 ภาพห่างกัน 19.3 วินาที (`train_0001.jpg`, `train_0002.jpg`) ขนาด 1280x720 ไฟล์ละประมาณ 41 KB (เกณฑ์ ≤ 150 KB)\n- เบลออีเมล ยอดเงิน และ API key ก่อนจับทุกภาพ ถ้าตรวจซ้ำแล้วยังมีข้อมูลหลุดจะไม่บันทึกภาพนั้น\n\nที่ยังไม่ได้ทดสอบ: หน้า Vast.ai จริงกับ storage state จริง และ `scp` ขึ้นเครื่องเช่า (ในการทดสอบข้ามขั้น `scp`) `agent.py` ทดสอบแค่ในโหมดจำลอง (`AGENT_FAKE=1`) ยังไม่ได้รันกับ GPU และไฟล์ผลจริง",
+   "error": "",
+   "out": "/workspace/.agent-team/roadcount-20261220-092840/out/B12.md",
+   "ended": "2026-12-20T09:41:34+07:00",
+   "duration_s": 155.2,
+   "review": null
+  },
+  "B11": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B11",
+    "depends_on": [
+     "B10"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/roadcount/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (แทร็ก A ป้ายเครื่อง hw-13a-4hkfa7): เว็บโหมดจำลองพอร์ต 3430 และสคริปต์เทรน เปิดบริการ วัดผลบน GPU\nคุณรับผิดชอบบล็อก B11 (1 ใน 13 บล็อก): วัดคุณภาพ ยิงโหลด และ Failover\nรายละเอียดงาน: อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น อ่าน /workspace/cwn/a/spec/README.md หัวข้อ การวัดคุณภาพบนชุดวัดผลลับ การวัด Serving และรูปแบบของไฟล์ผล ให้ครบทุกบรรทัด โค้ดอ้างอิงอยู่ใน /workspace/cwn/a/ref/serve\nไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount/app/ai/loadgen/loadgen.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ซ้อมแบบ --rehearsal กับโหมดจำลองผ่านทั้ง eval loadgen failover summarize · ไฟล์ครบทุกช่องตามโจทย์ · เทสต์ percentile ผ่าน\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/roadcount/app/ai/serve/cluster.sh (ผลของ B10: Serving 2 GPU และ NGINX)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/loadgen/loadgen.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B10"
+   ],
+   "planned": "yolo2",
+   "started": "2026-12-20T09:49:33+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "high",
+   "value": "B11 ผ่านเกณฑ์เสร็จ: เขียน `ai/loadgen/` (`loadgen.py` `failover.py` `summarize.py` `protocol.py` `client.py` `run.sh` `test_loadgen.py`) และ `ai/eval/` (`run_eval.py` `compare.py` `check.py`) ครบตามตารางเจ้าของไฟล์ใน CONTRACT · ซ้อม eval, loadgen, failover และ summarize กับ `FAKE=1 cluster.sh` ผ่านการตรวจไฟล์ผล 37/37 และเทสต์ 10/10 รวม percentile\nยังไม่ได้ลองบน GPU จริง และยังไม่ได้รันเวลาเต็ม (ขั้นละ 10+60 วินาที, failover 90 วินาที) เพราะตอนซ้อมย่อเวลาไว้",
+   "error": "",
+   "out": "/workspace/.agent-team/roadcount-20261220-092840/out/B11.md",
+   "ended": "2026-12-20T10:05:37+07:00",
+   "duration_s": 963.5,
+   "review": null
+  },
+  "B08": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B08",
+    "depends_on": [
+     "B02",
+     "B07"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/roadcount/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (แทร็ก A ป้ายเครื่อง hw-13a-4hkfa7): เว็บโหมดจำลองพอร์ต 3430 และสคริปต์เทรน เปิดบริการ วัดผลบน GPU\nคุณรับผิดชอบบล็อก B08 (1 ใน 13 บล็อก): หน้าเว็บทุกหน้า\nรายละเอียดงาน: อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น ออกแบบให้อ่านง่าย ภาษาไทย ใช้ได้ทั้งจอใหญ่และมือถือ สถานะแต่ละแบบมีสีและข้อความ มีตัวกรองตามสถานะแต่ค่าเริ่มต้นต้องแสดงทุกแถว ไม่ใช้ emoji\nไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount/app/web/app/results/page.tsx (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ครบทุกหน้าและทุก data-testid กับ data-* ใน DESIGN หัวข้อ 7 ส่วนที่ 4 · build-stamp ทุกหน้า · /results อัปเดตเองทุก 1 วินาทีและรองรับ 300 แถว · next build ผ่าน\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/roadcount/app/web/public/logo.png (ผลของ B02: โลโก้ของเว็บ)\n- /workspace/plans/roadcount/app/web/app/api/submit/route.ts (ผลของ B07: API ทุกเส้นทาง)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/app/results/page.tsx\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B02",
+    "B07"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-20T09:35:19+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote every page in `web/app/**` (not `api`) plus `web/components/**`, including `web/app/results/page.tsx` and a replacement for the temporary `layout.tsx`. All completion criteria pass: every testid and data-* in DESIGN 7.4 is there, `build-stamp` is on every page, `/results` refreshes every second and showed 307 rows, and `next build` passes.\n\nI tested it with the real build against a temporary Postgres and the mock AI, using all four accounts in a browser:\n- Bad file, an urgent batch of 6, a 9-character reason and a wrong password each show the right error.\n- Overriding a row changes `data-status` while `data-original-status` stays the same.\n- Staff only see their own unit.\n- Pages a role can't open redirect to `/login`.\n\nThings the team should know:\n- `next build` adds `allowJs` to `web/tsconfig.json` (B01's file). I removed it again each time, but it will come back on every build.\n- In local tests outside Docker the commit showed as `unknown`, since there is no `.git` here.",
+   "error": "",
+   "out": "/workspace/.agent-team/roadcount-20261220-092840/out/B08.md",
+   "ended": "2026-12-20T09:48:01+07:00",
+   "duration_s": 761.9,
+   "review": null
+  },
+  "B13": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B13",
+    "depends_on": [
+     "B06",
+     "B08",
+     "B11",
+     "B12"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/roadcount/app",
+    "timeout": 2700,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ RoadCount (แทร็ก A ป้ายเครื่อง hw-13a-4hkfa7): เว็บโหมดจำลองพอร์ต 3430 และสคริปต์เทรน เปิดบริการ วัดผลบน GPU\nคุณรับผิดชอบบล็อก B13 (1 ใน 13 บล็อก): รวมระบบและ Smoke test\nรายละเอียดงาน: อ่าน /workspace/cwn/a/CONTRACT.md และ /workspace/cwn/a/docs/DESIGN.md ก่อน ไฟล์ทั้งหมดที่ตารางเจ้าของไฟล์ใน CONTRACT กำหนดให้บล็อกนี้คือไฟล์ผล ต้องเขียนให้ครบทุกไฟล์ แม้ท้ายคำสั่งจะเอ่ยถึงไฟล์เดียว และห้ามแก้ไฟล์ของบล็อกอื่น เขียน smoke test ที่ app/smoke/smoke.mjs เรียกผ่าน HTTP จริงตาม /workspace/cwn/a/spec/README.md หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ ส่วนที่ 5 แก้ไฟล์ที่ผิดได้ทุกบล็อก จบแล้วสั่ง docker compose down -v ลบเฉพาะของโปรเจกต์นี้\nไฟล์ผลที่ต้องเขียน: /workspace/plans/roadcount/app/TEST.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/roadcount/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker compose up -d --build แล้ว /api/health ตอบ 200 · unit test ผ่าน · smoke test ครอบคลุม V1–V17 ของโจทย์ผ่านทุกข้อ · TEST.md บันทึกผลจริงรวมข้อที่ไม่ผ่าน\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/roadcount/app/web/dispatcher/index.ts (ผลของ B06: Outbox Dispatcher)\n- /workspace/plans/roadcount/app/web/app/results/page.tsx (ผลของ B08: หน้าเว็บทุกหน้า)\n- /workspace/plans/roadcount/app/ai/loadgen/loadgen.py (ผลของ B11: วัดคุณภาพ ยิงโหลด และ Failover)\n- /workspace/plans/roadcount/app/dashboard/capture.mjs (ผลของ B12: Live Training Dashboard และ timelapse)\nบล็อกนี้เป็นบล็อกรวมระบบ/ทดสอบสุดท้าย (รันคนเดียว) แก้ไฟล์ของบล็อกอื่นได้เท่าที่จำเป็นเพื่อรวมและทดสอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B06",
+    "B08",
+    "B11",
+    "B12"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-20T10:05:37+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote `/workspace/plans/roadcount/app/TEST.md` and `/workspace/plans/roadcount/app/smoke/smoke.mjs`, and added one line to `docker-compose.yml` so `BUG_MODE=1` can be switched on from the shell for V17. Every completion criterion passed: health returned 200 after 89 s on a build from scratch, unit tests passed (web 77/77, Python 16+10), and the smoke test passed all of V1–V17 plus the data-testid check, 18/18. I then ran `docker compose down -v`.",
+   "error": "",
+   "out": "/workspace/.agent-team/roadcount-20261220-092840/out/B13.md",
+   "ended": "2026-12-20T10:16:46+07:00",
+   "duration_s": 669.2,
+   "review": null
+  }
+ },
+ "accounts": {
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 6.0s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-20T09:28:34+07:00",
+    "primary": {
+     "used_percent": 3.0,
+     "window_minutes": 300,
+     "resets": "2026-12-20 13:52"
+    },
+    "secondary": {
+     "used_percent": 0.0,
+     "window_minutes": 10080,
+     "resets": "2026-12-27 08:52"
+    },
+    "session_pct": 3,
+    "week_pct": 0,
+    "plan": "plus"
+   }
+  },
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.9s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-20T09:28:41+07:00",
+    "source": "/usage",
+    "session_pct": 3,
+    "session_resets": "",
+    "week_pct": 3,
+    "week_resets": ""
+   }
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.8s",
+   "role": "ลูกทีม",
+   "stopped": true,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-20T09:28:44+07:00",
+    "source": "/usage",
+    "session_pct": 23,
+    "session_resets": "",
+    "week_pct": 24,
+    "week_resets": ""
+   },
+   "stop_reason": "โควตา 84% ≥ เกณฑ์ 80%"
+  }
+ },
+ "running": [],
+ "switches": [
+  {
+   "node": "B13",
+   "from": "yolo2",
+   "to": "yolo1",
+   "reason": "บัญชี yolo2 หยุดรับงาน: โควตา 84% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-20T10:05:37+07:00"
+  }
+ ],
+ "lead_history": [],
+ "events": [
+  {
+   "account": "yolo2",
+   "reason": "โควตา 84% ≥ เกณฑ์ 80%",
+   "ts": "2026-12-20T10:05:37+07:00",
+   "event": "worker_stop"
+  },
+  {
+   "node": "B13",
+   "to": "yolo1",
+   "reason": "บัญชี yolo2 หยุดรับงาน: โควตา 84% ≥ เกณฑ์ 80%",
+   "from": "yolo2",
+   "ts": "2026-12-20T10:05:37+07:00",
+   "event": "worker_switch"
+  }
+ ],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "cyolo1",
+  "yolo1",
+  "yolo2"
+ ]
+}

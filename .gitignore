@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*storage-state*.json
+hidden_eval/
+hw/results/train/weights/
+hw/app/logs/*.log
+node_modules/
+.next/
+__pycache__/
+.DS_Store
+hw/app/dashboard/out/
+hw/app/dashboard/frames/

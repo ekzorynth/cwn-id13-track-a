@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>Live Training Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0}html,body{width:1280px;height:720px;overflow:hidden;background:#0d1117;color:#e6edf3;font:13px system-ui,sans-serif}
+header{height:36px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;background:#161b22;border-bottom:1px solid #30363d}
+header b{font-size:15px}header span{margin-left:14px;font-family:monospace;color:#9fb1c7}
+main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:6px;height:684px}
+section{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:8px;overflow:hidden;min-height:0;display:flex;flex-direction:column}
+h2{font-size:12px;color:#8b949e;margin-bottom:6px;font-weight:600}
+.row span{white-space:nowrap}#vast img{width:100%;flex:1;min-height:0;object-fit:contain;background:#000}
+.bar{height:14px;background:#21262d;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#3fb950}
+.row{display:grid;grid-template-columns:60px 1fr 170px;gap:8px;align-items:center;margin:7px 0;font-family:monospace}
+svg{width:100%;flex:1;min-height:0}.big{font:600 28px monospace;margin:6px 0}
+</style></head><body>
+<header><div><b>Live Training Dashboard</b><span id="tag">–</span></div>
+<div><span id="phase">phase: –</span><span id="nonce">nonce: –</span><span id="sha">sha: –</span><span id="clock">–</span></div></header>
+<main>
+<section id="vast"><h2>1 · Vast.ai Instances</h2><img id="vimg" alt="vast"></section>
+<section><h2>2 · nvidia-smi</h2><div id="gpus"></div></section>
+<section><h2>3 · <span style="color:#58a6ff">train loss</span> · <span style="color:#ffa657">val loss</span> · <span style="color:#3fb950" id="mname">metric</span> (แกน 0–1)</h2><svg id="chart" viewBox="0 0 600 280" preserveAspectRatio="none"></svg><div id="valtxt" style="font-family:monospace;margin-top:4px">val –</div></section>
+<section><h2>4 · Eval progress</h2><div class="big" id="evn">– / –</div><div class="bar"><i id="evbar" style="width:0"></i></div>
+<div style="margin-top:10px;font-family:monospace;line-height:1.7"><div id="everr">errors –</div><div id="evb">baseline –</div><div id="evt">trained –</div></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const up=o=>Object.entries(o||{}).map(([k,v])=>k+':'+v).join(' ')||'–';
+function line(pts,key,color,mx,my,W,H){const d=pts.filter(p=>p[key]!=null);if(d.length<2)return'';
+ return `<polyline fill="none" stroke="${color}" stroke-width="2" points="${d.map(p=>((p.x/mx)*W).toFixed(1)+','+(H-(p[key]/my)*H*0.95).toFixed(1)).join(' ')}"/>`}
+async function tick(){
+ try{const s=await (await fetch('/api/state',{cache:'no-store'})).json();
+ $('phase').textContent='phase: '+s.phase;$('nonce').textContent='nonce: '+s.nonce;$('sha').textContent='sha: '+(s.sha||'–');
+ $('gpus').innerHTML=(s.gpus||[]).map(g=>`<div class="row"><span>GPU ${g.index}</span><div class="bar"><i style="width:${g.util||0}%"></i></div><span>${g.util}% · ${Math.round(g.mem_used)}/${Math.round(g.mem_total)} MiB</span></div>`).join('')||'ไม่มีข้อมูล GPU';
+ $('tag').textContent=s.tag;$('mname').textContent=s.metric;
+ const tr=(s.train||[]).map(r=>({x:r.step,v:r.train_loss})),va=(s.val||[]).map(r=>({x:r.step,v:r.val_loss,m:r.val_metric}));
+ if(tr.length){const mx=Math.max(...tr.map(p=>p.x),...va.map(p=>p.x),1),my=Math.max(...tr.map(p=>p.v),...va.map(p=>p.v),0.1);
+  const dots=(k,c,m)=>va.map(p=>`<ellipse cx="${p.x/mx*600}" cy="${280-p[k]/m*280*0.95}" rx="3" ry="3" fill="${c}"/>`).join('');
+  $('chart').innerHTML=`<rect width="600" height="280" fill="#0d1117"/>`+line(tr,'v','#58a6ff',mx,my,600,280)+line(va,'v','#ffa657',mx,my,600,280)+line(va,'m','#3fb950',mx,1,600,280)+dots('v','#ffa657',my)+dots('m','#3fb950',1)}
+ const l=tr.at(-1),v=s.val?.at(-1);$('valtxt').textContent=(l?`step ${l.x} train_loss ${l.v.toFixed(4)}`:'train –')+(v?` · epoch ${v.epoch} val_loss ${v.val_loss.toFixed(4)} ${s.metric} ${v.val_metric.toFixed(4)}`:'');
+ const e=s.eval||{},T=e.total??'–',cur=e.trained?.n?e.trained:e.baseline||{};$('evn').textContent=`${cur.n??'–'} / ${T}`;$('evbar').style.width=(e.total?100*cur.n/e.total:0)+'%';
+ $('everr').textContent='errors '+((e.baseline?.errors||0)+(e.trained?.errors||0));$('evb').textContent=`baseline ${e.baseline?.n??'–'} / ${T} · `+up(e.baseline?.upstream);$('evt').textContent=`trained ${e.trained?.n??'–'} / ${T} · `+up(e.trained?.upstream);
+ }catch(err){$('phase').textContent='phase: (ไม่ต่อ agent)'}
+}
+function clk(){$('clock').textContent=new Date().toISOString().slice(11,19)+' UTC'}
+function img(){$('vimg').src='/vast.jpg?'+Date.now()}
+tick();clk();img();setInterval(tick,3000);setInterval(clk,1000);setInterval(img,10000);
+</script></body></html>

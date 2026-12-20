@@ -1,0 +1,60 @@
+services:
+  web:
+    build: ./web
+    ports: ["127.0.0.1:3430:3000"]
+    env_file: .env
+    environment:
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      PGHOST: db
+      PGDATABASE: roadcount
+      PGUSER: roadcount
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      # ค่าจาก .env (ค่าเริ่มต้น 0) · ทดสอบ V17 ด้วย BUG_MODE=1 docker compose up -d web
+      BUG_MODE: ${BUG_MODE:-0}
+    volumes:
+      - ../../.git:/repo-git:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: roadcount
+      POSTGRES_USER: roadcount
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "roadcount", "-d", "roadcount"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  nginx:
+    image: nginx:1.28-alpine
+    environment:
+      AI_API_KEY: ${AI_API_KEY}
+      NGINX_ENVSUBST_FILTER: "^AI_API_KEY$"
+    volumes:
+      - ./nginx:/etc/nginx/templates:ro
+      - ./logs:/logs
+    depends_on: [mock-ai-0, mock-ai-1]
+
+  mock-ai-0:
+    build: ./mock-ai
+    environment:
+      PORT: "8101"
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS}
+
+  mock-ai-1:
+    build: ./mock-ai
+    environment:
+      PORT: "8201"
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS}
+
+volumes:
+  pgdata:
