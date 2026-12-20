@@ -72,7 +72,13 @@ export class App {
       return { status: r.status, retryAfter: r.headers.get('retry-after'), error: (await r.json()).error ?? '' }
     }, [items, urgent, b64])
   }
-  async fill(n, base = T.ok, tag = 'f') { for (let i = 0; i < n; i += 30) expect((await this.post(many(Math.min(30, n - i), `${tag}${i}_`, base))).status).toBe(201) }
+/** เตรียม n รายการ ครั้งละไม่เกิน 30 · คิวเต็ม (429) ให้รอคิวระบายแล้วส่งใหม่ ใช้เมื่อข้อมูลเกิน 200 รายการ */
+  async fill(n, base = T.ok, tag = 'f') {
+    for (let i = 0; i < n; i += 30) {
+      const names = many(Math.min(30, n - i), `${tag}${i}_`, base)
+      await expect.poll(async () => (await this.post(names)).status, { timeout: 40_000, intervals: [500] }).toBe(201)
+    }
+  }
   async items() { return (await (await this.api('GET', '/api/results')).json()).items }
   async rows() { return this.t('result-row').evaluateAll((a) => a.map((e) => ({ ...e.dataset }))) }
   /** เปิด /results แล้วรอจนครบ n แถวและทุกแถวได้สถานะสุดท้าย โดยไม่โหลดหน้าใหม่ */
