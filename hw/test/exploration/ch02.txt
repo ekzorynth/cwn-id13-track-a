@@ -1,0 +1,7 @@
+await reset();await as('staff1');await send([WN+'.jpg',OK+'.jpg']);await done(2);await as('reviewer1');await page.goto(U+'/results');
+const open=async()=>page.locator('[data-testid=result-row][data-item^="'+WN+'"]').getByTestId('override-open').click();
+const T='<img src=x onerror="window.__x=1"> ทดสอบ';await open();await page.getByTestId('override-reason').fill(T);await sleep(3200);o['2.1 ข้อความยังอยู่']=(await page.getByTestId('override-reason').inputValue())===T;
+await page.getByTestId('override-status').selectOption('ALERT');await page.getByTestId('override-submit').click();await sleep(1500);o['2.2 สคริปต์ทำงาน']=await page.evaluate(()=>!!window.__x);o['2.2 แท็ก img ในแถว']=await page.locator('[data-testid=result-row] img').count();
+await open();await page.getByTestId('override-status').selectOption('OK');await page.getByTestId('override-reason').fill('แก้ครั้งที่สอง ตรวจแล้ว');await page.getByTestId('override-submit').click();await sleep(1500);
+const r=(await rows()).find(x=>x.item.startsWith(WN));o['2.3']={status:r.status,original:r.originalStatus};o['2.3 ประวัติ']=(await(await R.get(U+'/api/results')).json()).items.find(x=>x.name.startsWith(WN)).history.length;
+const b=page.getByRole('button',{name:/INVALID/});await b.first().click();await sleep(300);o['2.4 กรอง']=(await rows()).length;await page.getByRole('button',{name:/ทั้งหมด/}).first().click();await sleep(300);o['2.4 ทั้งหมด']=(await rows()).length;

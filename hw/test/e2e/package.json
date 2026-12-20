@@ -1,0 +1,7 @@
+{
+  "name": "hw-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "playwright test", "gif": "node make-gifs.mjs", "plan": "node make-plan.mjs" },
+  "devDependencies": { "@playwright/test": "^1.56.0" }
+}

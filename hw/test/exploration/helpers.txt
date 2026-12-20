@@ -1,0 +1,10 @@
+const U='http://127.0.0.1:3430',K={'X-Test-Key':'hw-test-key'};
+const R=page.request, sleep=ms=>page.waitForTimeout(ms);
+const reset=()=>R.post(U+'/api/test/reset',{headers:K});
+const pause=p=>R.post(U+'/api/test/dispatcher',{headers:K,data:{paused:p}});
+const as=async u=>{await page.goto(U+'/login');await page.getByTestId('login-username').fill(u);await page.getByTestId('login-password').fill('Hw-test-pass');await page.getByTestId('login-submit').click();await page.waitForURL(x=>!x.pathname.startsWith('/login'))};
+const rows=()=>page.getByTestId('result-row').evaluateAll(a=>a.map(e=>({...e.dataset})));
+const done=async n=>{for(let i=0;i<120;i++){const j=await(await R.get(U+'/api/results')).json();if(j.items.length>=n&&j.items.every(x=>!['QUEUED','PROCESSING'].includes(x.status)))return j.items;await sleep(250)}return null};
+const OK='__OK__',WN='__WN__';
+const send=async(files,urgent)=>{await page.goto(U+'/submit');await page.getByTestId('submit-files').setInputFiles(files.map(f=>'files/'+f));if(urgent)await page.getByTestId('submit-urgent').check();let st='ไม่ส่งคำขอ (หน้าเว็บตรวจเจอก่อน)';const h=r=>{if(r.url().endsWith('/api/submit'))st=r.status()};page.on('response',h);await page.getByTestId('submit-send').click();await sleep(1500);page.off('response',h);const e=page.getByTestId('submit-error');return{status:st,error:await e.count()&&await e.isVisible()?await e.innerText():null}};
+const o={};

@@ -1,0 +1,2 @@
+await as('staff1');o['5.1 ส่ง']=await send(['1.jpg','2.jpg','3.jpg']);const t=Date.now();const r=await done(3);o['5.1']=r&&r.map(x=>x.status+' '+x.attempts+' ครั้ง');o['5.1 วินาที']=Math.round((Date.now()-t)/1000);
+await as('admin1');await page.goto(U+'/telemetry');await sleep(800);o['5.1 telemetry ค้าง']=(await page.getByTestId('telemetry-pending').innerText()).replace(/\s+/g,' ');

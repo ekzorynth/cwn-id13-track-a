@@ -5,9 +5,12 @@ access_log /logs/nginx_access.log hw;
 error_log  /logs/nginx_error.log warn;
 
 upstream ai_backend {
+    zone ai_backend 64k;
     least_conn;
-    server mock-ai-0:8101 max_fails=1 fail_timeout=10s;
-    server mock-ai-1:8201 max_fails=1 fail_timeout=10s;
+    # IP ของ container เปลี่ยนได้เมื่อหยุดแล้วเปิดใหม่ จึงถาม DNS ของ Docker ซ้ำทุก 2 วินาที
+    resolver 127.0.0.11 valid=2s ipv6=off;
+    server mock-ai-0:8101 resolve max_fails=1 fail_timeout=10s;
+    server mock-ai-1:8201 resolve max_fails=1 fail_timeout=10s;
 }
 
 server {
@@ -33,7 +36,7 @@ server {
         proxy_set_header Host $host;
         proxy_set_header X-Request-Id $request_id;
         proxy_connect_timeout 1s;
-        proxy_read_timeout 60s;
+        proxy_read_timeout 75s;   # ยาวกว่า timeout 60 วินาทีของผู้เรียก งานที่ช้าจึงไม่ทำให้ upstream ถูกตัดออก
         proxy_send_timeout 60s;
         proxy_next_upstream error timeout non_idempotent;
     }

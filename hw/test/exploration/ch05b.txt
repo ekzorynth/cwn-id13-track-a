@@ -1,0 +1,2 @@
+await as('staff1');o['5.2 ส่ง']=await send(['1.jpg','2.jpg']);o['5.2']=(await done(5)).slice(0,2).map(x=>x.status);
+await pause(true);o['5.3 ส่ง']=(await send(Array.from({length:20},(_,i)=>i+10+'.jpg'))).status;await pause(false);await sleep(350);o['5.3 ก่อนรีสตาร์ท']=(await(await R.get(U+'/api/results')).json()).items.slice(0,20).reduce((a,x)=>(a[x.status]=(a[x.status]||0)+1,a),{});

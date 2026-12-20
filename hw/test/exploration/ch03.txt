@@ -1,0 +1,4 @@
+await reset();await as('staff1');await send([OK+'.jpg']);await done(1);await as('reviewer1');await page.goto(U+'/report');const t=await page.getByTestId('report-date').inputValue();const y=new Date(new Date(t+'T00:00:00Z')-864e5).toISOString().slice(0,10);
+await page.getByTestId('report-date').fill(y);await sleep(1200);o['3.1']=await page.getByTestId('report-row').evaluateAll(a=>a.map(e=>e.dataset.unit+' total '+e.dataset.total+' rate '+e.dataset.okRate));
+const w=page.waitForEvent('download');await page.getByTestId('report-export-csv').click();const d=await w;const s=await d.createReadStream();let c='';for await(const k of s)c+=k.toString();o['3.3']={เลือก:y,csv:c.trim().split('\n').slice(1)};
+for(const q of['2026-02-30','abc','',"2026-12-20'--"]){o['3.2 date='+q]=(await R.get(U+'/api/report?date='+encodeURIComponent(q))).status()+' / csv '+(await R.get(U+'/api/report/csv?date='+encodeURIComponent(q))).status()}

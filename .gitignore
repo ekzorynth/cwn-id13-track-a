@@ -11,3 +11,7 @@ __pycache__/
 .DS_Store
 hw/app/dashboard/out/
 hw/app/dashboard/frames/
+hw/test/e2e/.out*
+playwright-report/
+.playwright-cli/
+node_modules

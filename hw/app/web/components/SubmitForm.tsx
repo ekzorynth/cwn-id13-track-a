@@ -52,18 +52,21 @@ export default function SubmitForm() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<{ batchId: number; count: number; urgent: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
+  const sending = useRef(false); // state เปลี่ยนไม่ทันเมื่อกดซ้ำติดกัน จึงกันด้วย ref ไม่ให้ได้ชุดซ้ำ
 
   const totalBytes = files.reduce((s, f) => s + f.size, 0);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (busy) return;
+    if (sending.current) return;
+    sending.current = true;
     setError(null);
     setDone(null);
     const list = Array.from(inputRef.current?.files ?? files);
     const local = await checkLocal(list, urgent);
     if (local) {
       setError(local);
+      sending.current = false;
       return;
     }
     setBusy(true);
@@ -92,6 +95,7 @@ export default function SubmitForm() {
       setError('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่');
     }
     setBusy(false);
+    sending.current = false;
   }
 
   return (

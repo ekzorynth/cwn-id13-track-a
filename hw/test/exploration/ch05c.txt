@@ -1,0 +1,1 @@
+const r=await done(25);o['5.3 หลังรีสตาร์ท']=r&&r.slice(0,20).reduce((a,x)=>(a[x.status]=(a[x.status]||0)+1,a),{});const s=r&&r.slice(0,20).map(x=>Number(x.seq)).sort((a,b)=>a-b);o['5.3 seq ไม่ซ้ำ']=s&&new Set(s).size===20;o['5.3 attempts']=r&&r.slice(0,20).reduce((a,x)=>(a[x.attempts]=(a[x.attempts]||0)+1,a),{});
