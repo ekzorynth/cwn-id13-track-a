@@ -14,6 +14,7 @@ export default defineConfig({
     locale: 'th-TH',
     timezoneId: 'Asia/Bangkok',
     viewport: { width: 1280, height: 720 },
+    screenshot: process.env.NO_VIDEO ? 'only-on-failure' : 'off',
     video: process.env.NO_VIDEO ? 'off' : { mode: 'on', size: { width: 1280, height: 720 } },
   },
 })

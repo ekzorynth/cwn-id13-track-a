@@ -1,0 +1,434 @@
+{
+ "started": "2026-12-20T07:31:48.232Z",
+ "minutes": 7.1,
+ "BUG_MODE": "1",
+ "total": 81,
+ "failed": 5,
+ "rows": [
+  {
+   "id": "TC-AUTH-1",
+   "status": "pass",
+   "seconds": 2
+  },
+  {
+   "id": "TC-AUTH-2",
+   "status": "pass",
+   "seconds": 1.5
+  },
+  {
+   "id": "TC-AUTH-3",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-G1-1",
+   "status": "pass",
+   "seconds": 1.6
+  },
+  {
+   "id": "TC-G1-2",
+   "status": "pass",
+   "seconds": 1.8
+  },
+  {
+   "id": "TC-G1-3",
+   "status": "pass",
+   "seconds": 1.7
+  },
+  {
+   "id": "TC-G1-4",
+   "status": "pass",
+   "seconds": 1.6
+  },
+  {
+   "id": "TC-G2-1",
+   "status": "pass",
+   "seconds": 2.2
+  },
+  {
+   "id": "TC-G2-2",
+   "status": "pass",
+   "seconds": 1.8
+  },
+  {
+   "id": "TC-G2-3",
+   "status": "pass",
+   "seconds": 1.8
+  },
+  {
+   "id": "TC-G2-4",
+   "status": "pass",
+   "seconds": 3.9
+  },
+  {
+   "id": "TC-G3-1",
+   "status": "pass",
+   "seconds": 3.7
+  },
+  {
+   "id": "TC-G3-2",
+   "status": "pass",
+   "seconds": 1.6
+  },
+  {
+   "id": "TC-G4-1",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-G4-2",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-G5-1",
+   "status": "pass",
+   "seconds": 7.9
+  },
+  {
+   "id": "TC-G5-2",
+   "status": "pass",
+   "seconds": 5.5
+  },
+  {
+   "id": "TC-G5-3",
+   "status": "pass",
+   "seconds": 11.9
+  },
+  {
+   "id": "TC-G5-4",
+   "status": "pass",
+   "seconds": 62.7
+  },
+  {
+   "id": "TC-G6-1",
+   "status": "pass",
+   "seconds": 1.8
+  },
+  {
+   "id": "TC-G6-2",
+   "status": "pass",
+   "seconds": 1.7
+  },
+  {
+   "id": "TC-G6-3",
+   "status": "pass",
+   "seconds": 1.7
+  },
+  {
+   "id": "TC-G6-4",
+   "status": "pass",
+   "seconds": 2
+  },
+  {
+   "id": "TC-G6-5",
+   "status": "pass",
+   "seconds": 2.1
+  },
+  {
+   "id": "TC-G8-1",
+   "status": "pass",
+   "seconds": 3.7
+  },
+  {
+   "id": "TC-G8-2",
+   "status": "pass",
+   "seconds": 3.7
+  },
+  {
+   "id": "TC-G8-3",
+   "status": "pass",
+   "seconds": 3.7
+  },
+  {
+   "id": "TC-G8-4",
+   "status": "pass",
+   "seconds": 3.9
+  },
+  {
+   "id": "TC-G8-5",
+   "status": "pass",
+   "seconds": 3.9
+  },
+  {
+   "id": "TC-G9-1",
+   "status": "pass",
+   "seconds": 8
+  },
+  {
+   "id": "TC-G9-2",
+   "status": "pass",
+   "seconds": 5.6
+  },
+  {
+   "id": "TC-G9-3",
+   "status": "pass",
+   "seconds": 5.6
+  },
+  {
+   "id": "TC-G9-4",
+   "status": "pass",
+   "seconds": 3.8
+  },
+  {
+   "id": "TC-G9-5",
+   "status": "pass",
+   "seconds": 5.6
+  },
+  {
+   "id": "TC-G9-6",
+   "status": "pass",
+   "seconds": 5.6
+  },
+  {
+   "id": "TC-G10-1",
+   "status": "pass",
+   "seconds": 5.7
+  },
+  {
+   "id": "TC-G10-2",
+   "status": "pass",
+   "seconds": 3.6
+  },
+  {
+   "id": "TC-G10-3",
+   "status": "pass",
+   "seconds": 4.7
+  },
+  {
+   "id": "TC-G10-4",
+   "status": "pass",
+   "seconds": 8.4
+  },
+  {
+   "id": "TC-G11-1",
+   "status": "pass",
+   "seconds": 7.7
+  },
+  {
+   "id": "TC-G12-1",
+   "status": "pass",
+   "seconds": 6
+  },
+  {
+   "id": "TC-G12-2",
+   "status": "pass",
+   "seconds": 2.1
+  },
+  {
+   "id": "TC-G12-3",
+   "status": "pass",
+   "seconds": 5.9
+  },
+  {
+   "id": "TC-RES-1",
+   "status": "pass",
+   "seconds": 11.7
+  },
+  {
+   "id": "TC-RES-2",
+   "status": "pass",
+   "seconds": 2.9
+  },
+  {
+   "id": "TC-SUB-1",
+   "status": "pass",
+   "seconds": 2.6
+  },
+  {
+   "id": "TC-SUB-2",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-SYS-1",
+   "status": "pass",
+   "seconds": 1.4
+  },
+  {
+   "id": "TC-SYS-2",
+   "status": "pass",
+   "seconds": 1.9
+  },
+  {
+   "id": "TC-SYS-3",
+   "status": "pass",
+   "seconds": 5.7
+  },
+  {
+   "id": "TC-SYS-4",
+   "status": "pass",
+   "seconds": 10.8
+  },
+  {
+   "id": "TC-LB-1",
+   "status": "pass",
+   "seconds": 3.7
+  },
+  {
+   "id": "TC-LB-2",
+   "status": "pass",
+   "seconds": 38
+  },
+  {
+   "id": "TC-LB-3",
+   "status": "pass",
+   "seconds": 21.8
+  },
+  {
+   "id": "TC-SEC-1",
+   "status": "pass",
+   "seconds": 1.5
+  },
+  {
+   "id": "TC-R1-1",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-R1-2",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-R1-3",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-R1-4",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-R1-5",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-R1-6",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-R2-1",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-R2-2",
+   "status": "fail",
+   "seconds": 2.3,
+   "step": "ส่ง `c6_b4_t0.jpg` ขนาด 640 × 640",
+   "expected": "`OK`",
+   "message": "Error: expect(received).toMatchObject(expected)\n- Expected  - 2\n+ Received  + 2\n  Object {\n    \"item\": \"c6_b4_t0.jpg\",\n-   \"originalStatus\": \"OK\",\n-   \"status\": \"OK\",\n+   \"originalStatus\": \"WARN\",\n+   \"status\": \"WARN\",\n  }",
+   "screenshot": "TC-R2-2.png"
+  },
+  {
+   "id": "TC-R2-3",
+   "status": "pass",
+   "seconds": 3.6
+  },
+  {
+   "id": "TC-R3-1",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-R3-2",
+   "status": "fail",
+   "seconds": 2.3,
+   "step": "ส่ง `c8_b0_t8.jpg` ขนาด 640 × 640",
+   "expected": "`ALERT`",
+   "message": "Error: expect(received).toMatchObject(expected)\n- Expected  - 2\n+ Received  + 2\n  Object {\n    \"item\": \"c8_b0_t8.jpg\",\n-   \"originalStatus\": \"ALERT\",\n-   \"status\": \"ALERT\",\n+   \"originalStatus\": \"WARN\",\n+   \"status\": \"WARN\",\n  }",
+   "screenshot": "TC-R3-2.png"
+  },
+  {
+   "id": "TC-R3-3",
+   "status": "pass",
+   "seconds": 3.6
+  },
+  {
+   "id": "TC-R4-1",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-R4-2",
+   "status": "fail",
+   "seconds": 2.3,
+   "step": "ส่ง `c5_b0_t0.jpg` ขนาด 640 × 320",
+   "expected": "`OK`",
+   "message": "Error: expect(received).toMatchObject(expected)\n- Expected  - 2\n+ Received  + 2\n  Object {\n    \"item\": \"c5_b0_t0.jpg\",\n-   \"originalStatus\": \"OK\",\n-   \"status\": \"OK\",\n+   \"originalStatus\": \"INVALID\",\n+   \"status\": \"INVALID\",\n  }",
+   "screenshot": "TC-R4-2.png"
+  },
+  {
+   "id": "TC-R4-3",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-PRI-1",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-MOCK-1",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-R1-7",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-R1-8",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-R2-4",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-R2-5",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-R3-4",
+   "status": "fail",
+   "seconds": 2.3,
+   "step": "ส่ง `c2_b0_t8.jpg` ขนาด 640 × 640",
+   "expected": "`ALERT`",
+   "message": "Error: expect(received).toMatchObject(expected)\n- Expected  - 2\n+ Received  + 2\n  Object {\n    \"item\": \"c2_b0_t8.jpg\",\n-   \"originalStatus\": \"ALERT\",\n-   \"status\": \"ALERT\",\n+   \"originalStatus\": \"WARN\",\n+   \"status\": \"WARN\",\n  }",
+   "screenshot": "TC-R3-4.png"
+  },
+  {
+   "id": "TC-R4-4",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-R4-5",
+   "status": "fail",
+   "seconds": 2.3,
+   "step": "ส่ง `c5_b0_t0.jpg` ขนาด 320 × 640",
+   "expected": "`OK`",
+   "message": "Error: expect(received).toMatchObject(expected)\n- Expected  - 2\n+ Received  + 2\n  Object {\n    \"item\": \"c5_b0_t0.jpg\",\n-   \"originalStatus\": \"OK\",\n-   \"status\": \"OK\",\n+   \"originalStatus\": \"INVALID\",\n+   \"status\": \"INVALID\",\n  }",
+   "screenshot": "TC-R4-5.png"
+  },
+  {
+   "id": "TC-R4-6",
+   "status": "pass",
+   "seconds": 3.5
+  },
+  {
+   "id": "TC-PRI-2",
+   "status": "pass",
+   "seconds": 3.5
+  }
+ ]
+}
